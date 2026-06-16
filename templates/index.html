@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Notes Explorer & Tweeter</title>
+    <meta name="description" content="Explore the latest Google Cloud BigQuery release notes, filter updates by type, and easily share specific updates on Twitter.">
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Header -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="logo-container">
+                    <i class="fa-solid fa-database logo-icon"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>BigQuery</h1>
+                    <p class="subtitle">Release Notes Hub</p>
+                </div>
+            </div>
+            
+            <nav class="controls">
+                <!-- Search bar -->
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search updates..." aria-label="Search updates">
+                </div>
+
+                <!-- Filters -->
+                <div class="filter-group">
+                    <button class="filter-btn active" data-filter="all" id="btn-filter-all">
+                        <i class="fa-solid fa-list"></i> All
+                    </button>
+                    <button class="filter-btn" data-filter="Feature" id="btn-filter-feature">
+                        <i class="fa-solid fa-star"></i> Features
+                    </button>
+                    <button class="filter-btn" data-filter="Issue" id="btn-filter-issue">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Issues
+                    </button>
+                    <button class="filter-btn" data-filter="Deprecation" id="btn-filter-deprecation">
+                        <i class="fa-solid fa-ban"></i> Deprecations
+                    </button>
+                </div>
+            </nav>
+
+            <div class="header-footer">
+                <button id="refresh-btn" class="refresh-button" aria-label="Refresh notes">
+                    <i class="fa-solid fa-rotate-right" id="refresh-icon"></i>
+                    <span>Refresh Feed</span>
+                </button>
+                <div class="last-updated-text" id="last-updated">Checking feed...</div>
+            </div>
+        </header>
+
+        <!-- Main Feed Area -->
+        <main class="feed-main">
+            <!-- Loading Indicator -->
+            <div id="loading-container" class="loading-container">
+                <div class="spinner"></div>
+                <p>Fetching the latest release notes from Google Cloud...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="error-container" class="error-container hidden">
+                <i class="fa-solid fa-circle-exclamation error-icon"></i>
+                <h2>Failed to fetch release notes</h2>
+                <p id="error-message">Could not connect to the BigQuery feed. Please try again.</p>
+                <button id="retry-btn" class="retry-button">
+                    <i class="fa-solid fa-arrows-rotate"></i> Retry
+                </button>
+            </div>
+
+            <!-- Release Notes Feed -->
+            <div id="notes-feed" class="notes-feed hidden">
+                <!-- Grouped by Date -->
+                <div class="feed-timeline" id="feed-timeline">
+                    <!-- Cards will be dynamically inserted here -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Selection Panel (Floating Drawer at the bottom) -->
+        <div id="share-panel" class="share-panel hidden">
+            <div class="share-panel-content">
+                <div class="selection-info">
+                    <span class="badge" id="selected-badge">Feature</span>
+                    <span class="selected-date" id="selected-date">June 15, 2026</span>
+                    <p class="selected-preview" id="selected-preview">Select an update below to Tweet about it...</p>
+                </div>
+                <div class="share-actions">
+                    <button id="close-share-btn" class="btn-sec" aria-label="Clear selection">
+                        Cancel
+                    </button>
+                    <button id="tweet-btn" class="btn-primary">
+                        <i class="fa-brands fa-x-twitter"></i> Tweet Update
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script files -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
